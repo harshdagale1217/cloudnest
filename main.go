@@ -19,7 +19,9 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 		"status": "healthy",
 		"time":   time.Now().UTC().Format(time.RFC3339),
 	}
-	json.NewEncoder(w).Encode(resp)
+	if err := json.NewEncoder(w).Encode(resp); err != nil {
+    log.Printf("failed to encode health response: %v", err)
+}
 }
 
 func main() {
